@@ -187,3 +187,9 @@ dialog::backdrop{background:#030b0ed1;backdrop-filter:blur(5px)}.close{position:
 }
 @media(max-width:310px){#lab .actions a,#lab .actions button{font-size:11px;padding-inline:7px}#lab #screen-nav #screen-open{font-size:11px}#lab #quick button{font-size:10px}}
 @media(max-height:460px){#lab[data-room="lobby"] #subtitle{display:block;font-size:12px}#welcome{max-height:calc(100dvh - 56px);overflow-y:auto}}
+
+#lab.booting #world{background:#071722 url(media/hero.webp) center/cover no-repeat}
+#lab.booting :is(footer,.location,#map,#ask,#stick){display:none}
+#welcome .entry-name{color:#315448;letter-spacing:.13em;text-transform:uppercase}
+.welcome-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+@media(max-width:700px){#lab .welcome-actions a{padding:9px 12px;font-size:13px}#lab #screen-nav{width:calc(100% - 88px)}}

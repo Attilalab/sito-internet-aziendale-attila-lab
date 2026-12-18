@@ -15,7 +15,7 @@ function startLab(){
   let compact=false,slowFrames=0,pixelRatio=renderer.getPixelRatio(),transitionTimer;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lab=$('#lab'),welcome=$('#welcome'),next=$('#tour-next');
-  let intro='off',portraitMix=0,departure=0,guided=false;
+  let intro='off',portraitMix=0,departure=0,guided=param('tour')==='1'&&param('room')==='web';
   const tourStops=['web','projects','tools'];
   const roomScreens=Object.fromEntries(tourStops.map(room=>[
     room,w.targets[room].filter(t=>t.kind==='exhibit'&&(!t.wall||t.screen)).sort((a,b)=>a.x-b.x)
@@ -292,7 +292,7 @@ function startLab(){
     near=list.find(t=>!t.screen&&Math.hypot(t.x-x,t.z-z)<(t.kind==='portal'?3.5:3.85))||null;
     button.hidden=!near || Boolean(goal);
     $('#quick').hidden=activeRoom!=='lobby'||Boolean(near)||Boolean(goal)||busy;
-    if(near&&!goal)button.textContent=near.kind==='portal'?(near.id==='lobby'?'Torna nell’atrio':'Entra · '+ROOMS[near.id].name):'Scopri '+ROOMS[activeRoom].entries[near.index].name;
+    if(near&&!goal)button.textContent=near.kind==='portal'?(near.id==='lobby'?'Torna all’ingresso':'Entra · '+ROOMS[near.id].name):'Scopri '+ROOMS[activeRoom].entries[near.index].name;
     if(moving>.5 && (!bubble.contains(document.activeElement)))bubble.hidden=true;
     if(goal && moving<.02 && (Math.abs(dx)+Math.abs(dz)>.01))goal=null;
     if(roomScreens[activeRoom]){
@@ -320,6 +320,7 @@ function startLab(){
   }
   for(const key of ['projects','web','tools']){const b=node('button',ROOMS[key].name,$('#quick'));b.onclick=()=>navigate(key);}
   const initial=ITEMS[param('item')]?roomOf(param('item')):param('room');
+  lab.classList.remove('booting','welcoming');welcome.hidden=true;
   changeRoom(PORTALS.includes(initial)?initial:'lobby');resize();
   if(ITEMS[param('item')])openItem(param('item'));else if(param('contatto'))contact(param('contatto'));
   function greet(){
@@ -351,8 +352,10 @@ function startLab(){
     if(guided)navigate('web');
 
   }
-  $('#start-tour').onclick=()=>leaveWelcome(true);
-  $('#skip-tour').onclick=()=>leaveWelcome(false);
+  for(const link of welcome.querySelectorAll('a'))link.onclick=e=>{
+    if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();leaveWelcome(link.id==='start-tour');
+  };
   window.addEventListener('lab:welcome',greet);
   let seen=false;
   try{seen=sessionStorage.getItem('lab-welcome-seen')==='1';}catch{}
@@ -379,9 +382,12 @@ $('#studio-offer').href=whatsappFor('studio interattivo');
 $('#bubble-offer a').href=whatsappFor('studio interattivo');
 try{startLab();}catch(err){
   console.warn('Avvio della vista 3D',err);
-  document.querySelector('#world').style.background='linear-gradient(90deg,#051316d9,#05131622),url("'+LAB_ART.studio+'") center / cover';
+  $('#lab').classList.remove('booting','welcoming');$('#welcome').hidden=true;
+  document.querySelector('#world').style.background='linear-gradient(90deg,#051316d9,#05131622),url(media/immagini/studio.webp) center / cover';
   $('#subtitle').hidden=false;$('#subtitle').textContent='Siti da 99 € · App e automazioni su misura · Corsi da 300 €. Apri il menù per esplorare i servizi.';
   if(ITEMS[param('item')])openItem(param('item'));
+  else if(param('contatto'))contact(param('contatto'));
+  else if(param('tour')==='1')openItem('servizi');
   $('#map').textContent='Menù';$('#lab').classList.add('static-view');
   $('#stick').style.display='none';$('.hint').style.display='none';navigate=null;
 }

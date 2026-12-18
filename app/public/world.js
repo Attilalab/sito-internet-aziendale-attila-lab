@@ -115,14 +115,14 @@ function makeWorld(renderer){
     const dummy=new T.Object3D();
     for(let j=0;j<48;j++){const a=j*Math.PI/24;dummy.position.set(Math.sin(a)*(r+.24),y+Math.cos(a)*(r+.24),.135);dummy.rotation.z=-a;dummy.scale.set(.026,j%4?.085:.19,.08);dummy.updateMatrix();ticks.setMatrixAt(j,dummy.matrix);}
     g.add(ticks);
-    const art=back?displayArt('studio','Atrio','TORNA ALLO STUDIO',true):displayArt(room.art,room.name,({web:'DESIGN   /   WEB',projects:'PROGETTI DI ATTILA LAB',tools:'APP   /   STRUMENTI'})[id],true);
+    const art=back?displayArt('studio','Ingresso','TORNA ALLO STUDIO',true):displayArt(room.art,room.name,({web:'DESIGN   /   WEB',projects:'PROGETTI DI ATTILA LAB',tools:'APP   /   STRUMENTI'})[id],true);
     const windowMesh=piece(g,form('disc'+r,()=>new T.CircleGeometry(r-.12,96)),art,0,y,-.09);
     if(!back)windows.push({mesh:windowMesh,id,r});
     const aura=flat(g,0,y,.10,r*2.7,r*2.7,new T.MeshBasicMaterial({map:halo,color:c,transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending}));
     aura.renderOrder=2;
     const sign=group(g,0,y+r+.58,.01);
     box(sign,0,0,0,back?2.45:3.85,.68,.14,black,.15);
-    flat(sign,0,.01,.081,back?2.08:3.35,.55,lettering(back?'Atrio':room.name));
+    flat(sign,0,.01,.081,back?2.08:3.35,.55,lettering(back?'Ingresso':room.name));
     box(sign,0,-.335,.06,1.34,.024,.075,m);
     [-1,1].forEach(k=>{box(g,k*(r-.55),.20,0,.53,.42,1.35,dark,.08);box(g,k*(r-.55),.43,.2,.34,.035,.68,m);});
     pool(g,0,1.5,r*3.0,r*2.4,c,.42);

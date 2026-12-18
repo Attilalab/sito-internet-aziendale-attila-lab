@@ -96,7 +96,7 @@ function exhibit(room,index){openItem(ROOMS[room].ids[index]);}
 function showMap(){
  startSheet('Cosa vuoi vedere?','MENÙ DEL LAB');
  row('Esplora i nostri servizi',()=>openItem('servizi'),'studio');
- if(activeRoom!=='lobby'&&navigate)row('Rientra nell’atrio',()=>{sheet.close();navigate('lobby');});
+ if(activeRoom!=='lobby'&&navigate)row('Torna all’ingresso',()=>{sheet.close();navigate('lobby');});
  for(const key of ['web','projects','tools']){
   const r=ROOMS[key];row(r.name,()=>{
     {startSheet(r.title,'SCEGLI COSA APRIRE');if(key==='projects')node('p',PORTFOLIO_NOTE);r.ids.forEach(k=>row(ITEMS[k].name,()=>openItem(k),ITEMS[k].art));}
@@ -107,7 +107,7 @@ function showMap(){
 }
 if($('#map'))$('#map').onclick=showMap;
 if($('#ask'))$('#ask').onclick=()=>contact();
-function guide(){startSheet('Come esplorare','CON ATTILA');node('p','Tocca una porta per entrare con Attila. Nella stanza dei lavori, tocca un monitor per aprire il progetto. Le frecce accanto a “Monitor” ti portano al successivo o al precedente.');node('p','Trascina per guardarti intorno. Per camminare puoi usare il joystick sul telefono o le frecce sulla tastiera. Con “Atrio” torni all’ingresso.');}
+function guide(){startSheet('Come esplorare','CON ATTILA');node('p','Tocca una porta per entrare con Attila. Nella stanza dei lavori, tocca un monitor per aprire il progetto. Usa le frecce per cambiare monitor e tocca il nome per aprirlo.');node('p','Trascina per guardarti intorno. Per camminare puoi usare il joystick sul telefono o le frecce sulla tastiera. Con “Ingresso” torni al punto di partenza.');}
 $('.close').onclick=()=>sheet.close();sheet.addEventListener('close',()=>{dialogPanel.querySelectorAll('video').forEach(v=>v.pause());currentItem='';setSwitch();closeOrigin?.focus?.({preventScroll:true});});
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();}});
 

@@ -30,7 +30,7 @@ const SERVICES=[
  ['Consulenza e assistenza','Ti seguiamo dalla prima idea alla pubblicazione e agli aggiornamenti.']
 ];
 const ROOMS={
- lobby:{name:'Atrio',title:'Dentro il Lab',section:'ATTILA LAB  /  STUDIO DIGITALE',description:'Scegli una porta. Attila ti accompagna.',color:'#a3ec77'},
+ lobby:{name:'Ingresso',title:'Dentro il Lab',section:'ATTILA LAB  /  STUDIO DIGITALE',description:'Scegli una porta. Attila ti accompagna.',color:'#a3ec77'},
  projects:{name:'Alcuni lavori',title:'Alcuni dei nostri lavori',section:'IL PORTFOLIO',description:'Tocca un monitor per scoprire il progetto.',art:'websites',color:'#adf56d',ids:['social','gestionali','fzero','landing','sport','banda']},
  web:{name:'Chi è Attila Lab',title:'Chi è Attila Lab',section:'LO STUDIO',description:'Scopri chi siamo, i servizi e i corsi.',art:'studio',color:'#66e9db',ids:['studio','servizi','corsi']},
  tools:{name:'Un regalo per te',title:'Un regalo per te',section:'DA PORTARE VIA',description:'Scegli un regalo. Ti spieghiamo come usarlo.',art:'gift',color:'#ffad69',ids:['frigo','prompt','conti']}
@@ -47,10 +47,16 @@ function whatsappFor(topic){
   if(topic==='sito da 99 €')return whatsappURL('Ciao Attila! Ho visto i tuoi siti a partire da 99 €. Ti racconto la mia attività: mi aiuti a capire quale soluzione fa per me?');
   return whatsappURL('Ciao Attila! Ho visto la sezione «'+topic+'» nel tuo studio. Mi piacerebbe saperne di più per la mia attività.');
 }
-function imageOf(key){if(key==='balance')return 'media/immagini/balance.webp';return LAB_ART[key]||LAB_ART.studio;}
+function imageOf(key){
+  if(key==='balance')return 'media/immagini/balance.webp';
+  if(typeof LAB_ART==='undefined')return 'media/immagini/studio.webp';
+  return LAB_ART[key]||LAB_ART.studio;
+}
 function param(name){
   const value=new URLSearchParams(location.search).get(name)||'';
-  return name==='item'&&value==='spazio'?'landing':value;
+  if(name==='item')return value==='spazio'?'landing':Object.hasOwn(ITEMS,value)?value:'';
+  if(name==='room')return Object.hasOwn(ROOMS,value)?value:'';
+  return value;
 }
 function pageURL(page,values){const q=new URLSearchParams();Object.entries(values).forEach(([k,v])=>{if(v)q.set(k,v);});return page+(q.size?'?'+q:'');}
 
