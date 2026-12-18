@@ -1,0 +1,22 @@
+.classic{--paper:#0e1d32;--ink:#f7f6ec;--mint:#66e5d6;background:#0a1427;color:#f7f6ec}
+.page-head{height:74px;padding:0 6vw;background:#0a1427;border-color:#26364b}
+.wordmark span{color:#66e5d6}.page-head nav a,.head-links>a{color:#d7e3ef}.page-head #switch{border-color:#53888f;background:#14303c;color:#93f5e7;font-weight:650}
+.intro-poster{display:grid;grid-template-columns:1fr .99fr;gap:3vw;padding:clamp(28px,3vw,54px) 6vw clamp(36px,4vw,70px);align-items:center;max-width:1800px;margin:auto}
+.classic .intro-text h1{font-size:clamp(66px,6.45vw,114px);color:#fff8e9;letter-spacing:-.08em;line-height:.96;font-weight:700}
+.classic .intro-text h1 em{font-weight:700;font-style:normal;color:#66e5d6}
+.intro-text p{max-width:43ch;color:#c5d3e2;font-size:clamp(16px,1.35vw,22px);line-height:1.55;margin-top:22px}
+.intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px}
+.intro-actions a{font-size:14px;text-decoration:none;font-weight:650}
+.intro-actions .action,.classic .pill{background:#ffbc55;color:#102031;border-radius:12px;padding:14px 18px}
+.action b{display:inline-block;margin-left:12px}
+.portal-poster{isolation:isolate;overflow:hidden;position:relative;display:block;height:clamp(420px,34.8vw,610px);border-radius:34px 100px 34px 34px;background:radial-gradient(ellipse at 68% 48%,#59e8d0 0%,#1c9fa7 36%,#085764 71%,#093341);border:1px solid #6be9d26a}
+.portal-poster:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#a0fff060 1px,transparent 1.6px);background-size:16px 16px;mask-image:linear-gradient(100deg,black,transparent 70%)}
+.grid-floor{position:absolute;inset:73% -45% -50%;background-image:linear-gradient(#89fff86e 1px,transparent 1px),linear-gradient(90deg,#89fff86e 1px,transparent 1px);background-size:40px 32px;transform:perspective(140px) rotateX(48deg)}
+.orbit{position:absolute;width:60%;height:100%;top:-4%;left:18%;border-radius:50%;border:2px solid #96fff38f;transform:rotate(38deg);box-shadow:0 0 15px #aefff43e,inset 0 0 11px #aefff43e}
+.o2{width:72%;left:11%;border-width:1px;opacity:.5}.o3{width:88%;left:6%;opacity:.23}
+.avatar{position:absolute;height:140%;top:5%;left:50%;transform:translateX(-48%) rotate(2deg);filter:drop-shadow(-12px 16px 12px #043b5375);transition:transform .35s}
+.portal-poster:hover .avatar{transform:translateX(-48%) rotate(0deg)}
+.portal-tag{position:absolute;bottom:18px;left:18px;background:#0a1e31;color:#f7fff5;border:1px solid #86e1de80;display:flex;gap:11px;align-items:center;padding:11px 15px;border-radius:30px;font-size:14px;font-weight:600}.portal-tag i{width:8px;height:8px;background:#6af0dc;border-radius:50%}.portal-tag b{color:#6af0dc}
+.band{padding:48px 6vw}.paper{border-top:1px solid #29415b;background:#101f34}.classic .paper h2 span,.classic h2 span{color:#ffb950}.section-top{margin-bottom:20px}.section-top h2{margin:0}.section-top>p,.classic .site-caption small,.gift-area p,.gift-option span{color:#b4c7d7}.classic h2{font-size:clamp(35px,3.8vw,65px)}.site-section h3{font-size:18px;margin-bottom:12px}#site-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.site-tile img{border-radius:12px;border:1px solid #466271}.site-caption strong{font-size:clamp(14px,1.25vw,21px)}.site-caption:after{color:#75eddf}.bespoke{border-color:#385065}.studio-area,.ending{background:#0a1427}.gift-area{background:#14273b}.gift-option{color:#fff8e9}.classic .gift-area h2 span,.bespoke span{color:#ffbd55}.course{background:#193850}.legal{background:#081323}.classic .studio-copy p,.classic .ending p{color:#c6d9e3}
+@media(max-width:800px){.intro-poster{grid-template-columns:1fr;gap:22px;padding:24px 5% 30px}.intro-text h1 br:last-child{display:none}.intro-text h1 br:last-child:after{content:' '}.classic .intro-text h1{font-size:clamp(48px,10.8vw,76px)}.intro-text p{font-size:16px;margin-top:12px}.intro-actions{margin-top:16px;gap:16px}.portal-poster{height:clamp(235px,58vw,370px);border-radius:23px 65px 23px 23px}.avatar{height:155%;top:2%}.portal-tag{left:12px;bottom:12px;font-size:13px}.band{padding:31px 5%}#site-options{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{height:59px;padding:0 5%}.intro-actions a{font-size:13px}.intro-text em br{display:initial!important}}
+@media(prefers-reduced-motion:reduce){.avatar{transition:none}}
