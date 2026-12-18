@@ -207,7 +207,13 @@ function makeWorld(renderer){
     cyl(g,0,.12,0,2.55,.23,black);cyl(g,0,.246,0,2.49,.045,m);cyl(g,0,.30,0,2.52,.08,dark);
     box(g,0,1.45,-.08,.44,2.24,.38,steel,.10);
     box(g,0,2.95,0,5.08,3.22,.31,black,.12);
-    const screen=flat(g,0,2.96,.163,4.82,2.90,displayArt(e.art,e.name,e.type,false));
+    flat(g,0,2.96,.163,4.82,2.90,displayArt(e.art,e.name,e.type,false));
+    const captions={
+      studio:'Siti web da 99 €',servizi:'Siti, app, gestionali e automazioni',corsi:'Chiedi un percorso su misura',
+      frigo:'Dal frigo alla lista della spesa',prompt:'Trasforma gli appunti in un piano',conti:'Scopri quanto spendi al mese'
+    };
+    const caption=captions[ROOMS[room].ids[i]];
+    flat(g,0,1.66,.171,4.05,.30,lettering(caption,'#9bffdf'));
     box(g,0,1.45,.19,4.60,.033,.07,m);
     pool(g,0,1.2,6.8,5.8,c,.33);
     // Each project has a physical object on its plinth alongside the original artwork.

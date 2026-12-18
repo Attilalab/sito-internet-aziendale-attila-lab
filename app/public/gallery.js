@@ -103,6 +103,7 @@ function showMap(){
   },r.art);
  }
  if(inTour&&!$('#lab').classList.contains('static-view'))row('Rivedi il benvenuto',()=>window.dispatchEvent(new Event('lab:welcome')));row('Come guidare Attila',guide);row('Parliamone',()=>contact());
+ link('Privacy','https://www.attila-lab.net/privacy-policy',panel,true,'quiet');
 }
 if($('#map'))$('#map').onclick=showMap;
 if($('#ask'))$('#ask').onclick=()=>contact();
