@@ -65,8 +65,8 @@ dialog::backdrop{background:#030b0ed1;backdrop-filter:blur(5px)}.close{position:
 #welcome .invitation{font-weight:680;margin:12px 0 0;color:#19483d}
 .welcome-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:17px}
 #welcome button,#tour-next{font-family:inherit;min-height:44px}
-#skip-tour{background:#09191cba;border:1px solid #cee2d64d;border-radius:24px;color:#ebf9df;padding:8px 15px}
-#start-tour,#tour-next{background:var(--lime);color:#12241a;border:0;border-radius:22px;padding:10px 19px;font-weight:650}
+#start-tour{background:#09191cba;border:1px solid #cee2d64d;border-radius:24px;color:#ebf9df;padding:8px 15px}
+#skip-tour,#tour-next{background:var(--lime);color:#12241a;border:0;border-radius:22px;padding:10px 19px;font-weight:650}
 #tour-next{pointer-events:auto;font-size:14px;margin-top:10px}
 @media(max-aspect-ratio:1/1){
  #lab.welcoming .shade{background:linear-gradient(0deg,#071819 0%,#071819d4 19%,transparent 65%)}
